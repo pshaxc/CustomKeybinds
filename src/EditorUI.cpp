@@ -278,11 +278,11 @@ struct $modify(EditorUI) {
 
     // popups are frequently in use, and we don't want keybinds to interfere with them
     bool isTopLevel() {
-        if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
+        if (CCIMEDispatcher::sharedDispatcher()->hasdelegate()) return false;
 
-        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pDelegates->lastObject())) {
+        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_delegates->lastObject())) {
             // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
+            return static_cast<CCKeyboardDelegate*>(this) == handler->m_delegate;
         }
 
         return true;
