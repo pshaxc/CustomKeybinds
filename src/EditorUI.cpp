@@ -282,7 +282,7 @@ struct $modify(EditorUI) {
 
         if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pHandlers->lastObject())) {
             // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pHandler;
+            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
         }
 
         return true;
